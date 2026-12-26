@@ -336,6 +336,72 @@ function login() {
     render();
 }
 
+function openForgotPasswordModal() {
+    const modal = document.getElementById('forgotModal');
+    const err = document.getElementById('resetError');
+    const loginUser = document.getElementById('loginUsername')?.value?.trim() || '';
+    if (err) {
+        err.style.display = 'none';
+        err.textContent = '';
+    }
+    const uInput = document.getElementById('resetUsername');
+    if (uInput) uInput.value = loginUser;
+    if (modal) modal.style.display = 'flex';
+}
+
+function closeForgotPasswordModal() {
+    const modal = document.getElementById('forgotModal');
+    if (modal) modal.style.display = 'none';
+}
+
+function submitForgotPassword() {
+    const username = (document.getElementById('resetUsername')?.value || '').trim().toLowerCase();
+    const newPass = document.getElementById('resetNewPassword')?.value || '';
+    const confirmPass = document.getElementById('resetConfirmPassword')?.value || '';
+    const err = document.getElementById('resetError');
+
+    const showErr = (msg) => {
+        if (!err) return;
+        err.textContent = msg;
+        err.style.display = 'block';
+    };
+
+    if (!username || !newPass) {
+        showErr('Please enter username and new password.');
+        return;
+    }
+    if (newPass.length < 6) {
+        showErr('Password must be at least 6 characters.');
+        return;
+    }
+    if (newPass !== confirmPass) {
+        showErr('Passwords do not match.');
+        return;
+    }
+
+    const idx = authUsers.findIndex(x => String(x.username || '').toLowerCase() === username);
+    if (idx === -1) {
+        showErr('Account not found.');
+        return;
+    }
+
+    authUsers[idx].password = newPass;
+    if (typeof save === 'function') {
+        save('auth_users', authUsers);
+    }
+
+    closeForgotPasswordModal();
+    const loginErr = document.getElementById('loginError');
+    if (loginErr) {
+        loginErr.style.color = '#15803d';
+        loginErr.textContent = 'Password updated. Please sign in with your new password.';
+        loginErr.style.display = 'block';
+    }
+    if (typeof toast === 'function') {
+        toast('Password updated successfully');
+    }
+}
+
 function registerAccount() {
     let name = $('#registerName').value.trim();
     let username = $('#registerUsername').value.trim().toLowerCase();
