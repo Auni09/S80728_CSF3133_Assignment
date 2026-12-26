@@ -3332,3 +3332,14 @@ label {
     display: block;
     flex-shrink: 0;
 }
+
+/* Login & reset password feedback */
+.login-error {
+    color: #dc2626;
+    font-size: 0.9rem;
+    margin: 8px 0 0;
+}
+
+.login-error--success {
+    color: #15803d;
+}
