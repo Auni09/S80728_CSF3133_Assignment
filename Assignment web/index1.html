@@ -1472,8 +1472,6 @@
         </a>
     </div>
 
-    <p id="loginError" style="color: #dc2626; font-size: 0.9rem; margin: 8px 0 0; display: none;"></p>
-
         <p id="loginError" style="color: #dc2626; font-size: 0.9rem; margin: 8px 0 0; display: none;"></p>
 
         <button class="btn auth-submit" type="submit">
@@ -1544,5 +1542,23 @@
             <pre class="error-details"></pre>
         </div>
     </script>
+
+    <div id="forgotModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#fff; padding:24px; border-radius:8px; width:100%; max-width:380px;">
+    <h3 style="margin-top:0;">Reset Password</h3>
+    <label for="resetUsername">Username</label>
+    <input id="resetUsername" type="text" style="width:100%; margin:6px 0 12px; padding:8px;" />
+    <label for="resetNewPassword">New Password</label>
+    <input id="resetNewPassword" type="password" style="width:100%; margin:6px 0 12px; padding:8px;" />
+    <label for="resetConfirmPassword">Confirm New Password</label>
+    <input id="resetConfirmPassword" type="password" style="width:100%; margin:6px 0 12px; padding:8px;" />
+    <div id="resetError" style="display:none; color:#dc2626; margin-bottom:12px; font-size:14px;"></div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button type="button" onclick="closeForgotPasswordModal()">Cancel</button>
+      <button type="button" onclick="submitForgotPassword()">Save Password</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
