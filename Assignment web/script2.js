@@ -306,6 +306,7 @@ function login() {
 
     const errEl = document.getElementById('loginError');
     if (errEl) {
+    errEl.classList.remove('login-error--success');
     errEl.style.display = 'none';
     errEl.textContent = '';
 }
@@ -391,9 +392,9 @@ function submitForgotPassword() {
     }
 
     closeForgotPasswordModal();
-    const loginErr = document.getElementById('loginError');
+   const loginErr = document.getElementById('loginError');
     if (loginErr) {
-        loginErr.style.color = '#15803d';
+        loginErr.classList.add('login-error--success');
         loginErr.textContent = 'Password updated. Please sign in with your new password.';
         loginErr.style.display = 'block';
     }
