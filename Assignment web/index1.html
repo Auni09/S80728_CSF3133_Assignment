@@ -1459,12 +1459,20 @@
         </div>
 
         <div class="field">
-            <label>Password *</label>
-            <input id="loginPassword"
-                   type="password"
-                   placeholder="Enter your password"
-                   required>
-        </div>
+        <label>Password *</label>
+        <input id="loginPassword"
+            type="password"
+            placeholder="Enter your password"
+            required>
+    </div>
+
+    <div style="text-align: right; margin-top: 6px;">
+        <a href="#" onclick="event.preventDefault(); openForgotPasswordModal();" style="font-size: 0.85rem;">
+            Forgot password?
+        </a>
+    </div>
+
+    <p id="loginError" style="color: #dc2626; font-size: 0.9rem; margin: 8px 0 0; display: none;"></p>
 
         <p id="loginError" style="color: #dc2626; font-size: 0.9rem; margin: 8px 0 0; display: none;"></p>
 
