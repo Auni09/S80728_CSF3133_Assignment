@@ -429,15 +429,20 @@ const good = f => f &&
   f[3] === 'Available' &&
   (f[5] || 'Good') === 'Good';
 
-const approved = (name, date) => bookings.filter(b =>
+const reservedBookings = (name, date) => bookings.filter(b =>
   b.facility === name &&
   b.date === date &&
-  b.status === 'Approved'
+  ['Pending', 'Under Review', 'Approved'].includes(b.status)
 );
 
-function clash(name, date, start, end) {
-  return approved(name, date).some(b => {
-    const [a, z] = String(b.time || '').split(/\s*-\s*/);
+function clash(name, date, start, end, ignore = null) {
+  return reservedBookings(name, date).some(b => {
+    if (b === ignore) return false;
+
+    const [from, to] = String(b.time || '').split(/\s*-\s*/);
+    const a = b.start || from;
+    const z = b.end || to;
+
     return start < z && end > a;
   });
 }
@@ -449,8 +454,7 @@ function free(name, date, start, end) {
 }
 
 function getFacilityStatus(f, date) {
-  const slots = approved(f[0], date).map(b => b.time);
-
+    const slots = reservedBookings(f[0], date).map(b => b.time);
   const canBook = good(f) &&
     hours.slice(0, -1).some((time, i) =>
       free(f[0], date, time, hours[i + 1])
@@ -531,8 +535,8 @@ function renderAvailabilityPreview() {
       : info.slots.length ? 'is-partial' : '';
 
     const note = info.slots.length
-      ? 'Booked: ' + esc(info.slots.join(', '))
-      : 'No approved bookings on this date';
+     ? 'Reserved: ' + esc(info.slots.join(', '))
+     : 'No reserved slots on this date';
 
     return `
       <article class="slot-card">
@@ -1293,8 +1297,7 @@ function setBooking(i, status) {
     const [start, end] = String(b.time).split(/\s*-\s*/);
 
     if (!good(findCourt(b.facility)) || !start || !end ||
-        clash(b.facility, b.date, start, end)) {
-      return toast('Unavailable or overlapping booking.');
+        clash(b.facility, b.date, start, end, b)) {      return toast('Unavailable or overlapping booking.');
     }
   }
 
