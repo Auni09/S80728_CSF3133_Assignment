@@ -684,11 +684,6 @@ function bookFromPreview(i) {
   showAuth('login');
 }
 
-const demoIDs = {
-  Student: ['S80756', 'S78945'],
-  Staff: ['ST001', 'ST002']
-};
-
 function syncRegister() {
   const umt = val('registerRole') === 'UMT User';
   const guest = val('registerRole') === 'Guest';
@@ -775,9 +770,17 @@ function registerAccount() {
     );
   }
 
-  if (role === 'UMT User') {
-    if (!demoIDs[umtRole]?.includes(umtId)) {
-      return toast('Invalid demo ID for this UMT role.');
+    if (role === 'UMT User') {
+    if (umtRole === 'Student') {
+      if (!/^S[0-9]{5}$/.test(umtId)) {
+        return toast('Enter S followed by 5 digits, e.g. S12345.');
+      }
+    } else if (umtRole === 'Staff') {
+      if (!umtId) {
+        return toast('Please enter your staff ID.');
+      }
+    } else {
+      return toast('Please select a UMT role.');
     }
 
     if (authUsers.some(a => key(a.umtId) === key(umtId))) {
@@ -785,10 +788,6 @@ function registerAccount() {
     }
 
   } else if (role === 'Guest') {
-    if ((!id('registerOrganisation').disabled && !organisation) ||
-        (!id('registerPosition').disabled && !position)) {
-      return toast('Complete the organisation details.');
-    }
 
   } else {
     return toast('Select an account type.');
