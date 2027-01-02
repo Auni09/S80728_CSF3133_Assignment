@@ -813,8 +813,7 @@ function registerAccount() {
 
   authUsers.push(account);
   showAuth('login');
-  id('loginUsername').value = username;
-  toast('Account created. Please sign in.');
+  id('loginUsername').value = typedUsername;  toast('Account created. Please sign in.');
 }
 
 function login() {
